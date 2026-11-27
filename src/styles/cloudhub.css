@@ -179,3 +179,7 @@
   .ch-step-sep{display:none}
   .ch-step{flex-basis:100%}
 }
+
+/* nút VI / EN */
+.ch .lang{--lang-fg:var(--mute);--lang-on:var(--ink);--lang-on-fg:#fff;border-color:var(--line)}
+.ch-top-end{display:flex;align-items:center;gap:20px}

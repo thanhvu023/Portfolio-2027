@@ -35,6 +35,7 @@ npx vercel --prod   # production
 src/
   App.jsx                 Chọn trang theo đường dẫn
   router.jsx              Router tối giản (History API): usePath, navigate, <Link>, usePage
+  i18n.jsx                Song ngữ VI / EN: L(vi, en), useT(data), useLang, <LangSwitch>
   data.js                 PROFILE + dữ liệu CloudHub Mobile (SECTIONS, ITEMS, FEATURES, MARQUEE)
   content/
     home.js               Trang chính: dự án, kinh nghiệm, kỹ năng
@@ -58,3 +59,10 @@ public/
 - Thông tin cá nhân: `src/data.js` (`PROFILE`) và `src/content/home.js`
 - Nội dung từng case study: `src/content/*.js`
 - Ảnh: thay file cùng tên trong `public/`
+
+## Song ngữ (Tiếng Việt / English)
+
+- Mọi trang có nút **VI / EN** trên header. Lựa chọn được lưu trong `localStorage`; lần đầu vào thì theo ngôn ngữ trình duyệt.
+- Gửi link kèm ngôn ngữ: thêm `?lang=en` hoặc `?lang=vi`, ví dụ `/cloudhub?lang=en`.
+- Mỗi chuỗi trong `src/content/*.js` và `src/data.js` viết dạng `L('tiếng Việt', 'English')`. Chuỗi giống nhau ở hai ngôn ngữ (tên công nghệ, số liệu) để nguyên.
+- Trong nội dung case study CloudHub, chuỗi có thể dùng `` `code` ``, `**đậm**`, `*nghiêng*`.

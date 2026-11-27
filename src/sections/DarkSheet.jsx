@@ -6,15 +6,16 @@ import ScanCard from '../components/ScanCard.jsx';
 import { PlatformIcon } from '../components/Icons.jsx';
 import useScramble from '../hooks/useScramble.js';
 import useTypewriter from '../hooks/useTypewriter.js';
-import { FEATURES, MARQUEE, PROFILE } from '../data.js';
+import { PROFILE, useMobile } from '../data.js';
 
 const CMD = 'ls ./features --detail';
-const TITLE = 'Từng phần, từng màn.';
 const REVEAL = [0.2, 0.9, 0.2, 1];
 const bare = (url) => url.replace(/^https?:\/\//, '');
 
 /* ---------- Intro: dòng lệnh tự gõ + tiêu đề giải mã ---------- */
 function Intro({ start, reduce }) {
+  const { UI } = useMobile();
+  const TITLE = UI.sheetTitle;
   const typed = useTypewriter(CMD, { start, cps: 32, disabled: reduce });
   const title = useScramble(TITLE, { start, delay: 0.6, duration: 1.2, disabled: reduce });
   return (
@@ -25,13 +26,14 @@ function Intro({ start, reduce }) {
         <span className={reduce ? 'ds-caret' : 'ds-caret blink'} aria-hidden="true" />
       </div>
       <h2 className="ds-title" aria-label={TITLE}><span aria-hidden="true">{title}</span></h2>
-      <p className="ds-lede">Sáu nhóm tính năng, mỗi nhóm kèm các màn đã chốt trên Android và iOS, cùng một hệ thiết kế.</p>
+      <p className="ds-lede">{UI.sheetLede}</p>
     </div>
   );
 }
 
 /* ---------- Marquee: chạy trái, tăng tốc theo tốc độ cuộn ---------- */
 function Marquee({ reduce }) {
+  const { MARQUEE } = useMobile();
   const track = useRef(null);
   const x = useMotionValue(0);
   const { scrollY } = useScroll();
@@ -141,6 +143,7 @@ function Footer() {
 
 /* ---------- Tấm nền tối ---------- */
 const DarkSheet = forwardRef(function DarkSheet(_, outerRef) {
+  const { FEATURES } = useMobile();
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const setRef = (el) => {

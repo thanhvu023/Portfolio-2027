@@ -7,13 +7,15 @@ import SplitText from '../components/SplitText.jsx';
 import { ArrowDown, Chevron } from '../components/Icons.jsx';
 import useViewportWidth from '../hooks/useViewportWidth.js';
 import { Link } from '../router.jsx';
-import { ITEMS, PROFILE, SECTIONS, SECTION_START } from '../data.js';
+import { LangSwitch } from '../i18n.jsx';
+import { PROFILE, SCREEN_COUNT, useMobile } from '../data.js';
 
-const N = ITEMS.length;
+const N = SCREEN_COUNT;
 const mod = (v, m) => ((v % m) + m) % m;
 
 export default function Hero({ onExplore }) {
   const reduce = useReducedMotion();
+  const { ITEMS, SECTIONS, SECTION_START, UI } = useMobile();
   const { w: vw, h: vh } = useViewportWidth();
   const narrow = vw < 760;
   const pw = Math.max(120, Math.min(narrow ? 150 : Math.max(170, Math.min(220, vw * 0.13)), vh * 0.34));
@@ -102,16 +104,19 @@ export default function Hero({ onExplore }) {
     <section ref={heroRef} className="page" aria-label="CloudHub Mobile">
       <header className="top">
         <img src="/logo.png" alt="CloudHub" className="logo" />
-        <Link to="/#du-an" className="who" aria-label={`${PROFILE.name}: về trang portfolio`}>
-          <strong>{PROFILE.name}</strong>
-          <span>← Portfolio · {PROFILE.year}</span>
-        </Link>
+        <div className="top-end">
+          <Link to="/#du-an" className="who" aria-label={`${PROFILE.name}: ${UI.back}`}>
+            <strong>{PROFILE.name}</strong>
+            <span>← Portfolio · {PROFILE.year}</span>
+          </Link>
+          <LangSwitch />
+        </div>
       </header>
 
       <div className="intro">
         <SplitText as="h1" text="CloudHub Mobile" accentFrom={9} delay={0.1} />
         <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.8 }}>
-          Quản lý VPS, Proxy và thanh toán trên Android và iOS. 21 màn hình đã chốt, kéo để xoay.
+          {UI.intro}
         </motion.p>
       </div>
 
@@ -120,7 +125,7 @@ export default function Hero({ onExplore }) {
         style={{ '--R': `${R}px`, '--pw': `${pw}px`, minHeight: `max(${narrow ? '440px' : '52vh'}, ${stageMin}px)`, perspective: narrow ? 1100 : 1800 }}
         onPanStart={onPanStart} onPan={onPan} onPanEnd={onPanEnd}
         onKeyDown={onKey} tabIndex={0} role="region"
-        aria-label="Vòng màn hình, kéo hoặc dùng phím mũi tên để xoay"
+        aria-label={UI.stage}
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4, duration: 1 }}
       >
         <div className="floor" style={{ width: R * 1.6 }} />
@@ -142,7 +147,7 @@ export default function Hero({ onExplore }) {
           </div>
         </div>
 
-        <nav className="chips" aria-label="Các phần">
+        <nav className="chips" aria-label={UI.chips}>
           {SECTIONS.map((s, si) => {
             const on = si === item.si;
             return (
@@ -156,13 +161,13 @@ export default function Hero({ onExplore }) {
         </nav>
 
         <div className="pager">
-          <button onClick={() => goTo(mod(front - 1, N))} aria-label="Màn trước"><Chevron dir="left" /></button>
+          <button onClick={() => goTo(mod(front - 1, N))} aria-label={UI.prev}><Chevron dir="left" /></button>
           <span>{String(front + 1).padStart(2, '0')} / {N}</span>
-          <button onClick={() => goTo(mod(front + 1, N))} aria-label="Màn sau"><Chevron /></button>
+          <button onClick={() => goTo(mod(front + 1, N))} aria-label={UI.next}><Chevron /></button>
         </div>
 
         <button className="cue" onClick={onExplore}>
-          Xem chi tiết từng phần
+          {UI.cue}
           <motion.span
             className="cue-arrow"
             animate={reduce ? undefined : { y: [-3, 3, -3] }}

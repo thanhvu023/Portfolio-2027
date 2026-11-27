@@ -1,27 +1,32 @@
 import { useEffect } from 'react';
 import { Link, usePage } from '../router.jsx';
 import { PROFILE } from '../data.js';
-import { EXPERIENCE, HOME, PROJECTS, SKILLS } from '../content/home.js';
+import { LangSwitch, useT } from '../i18n.jsx';
+import { EXPERIENCE, HOME, HOME_UI, PROJECTS, SKILLS } from '../content/home.js';
 import '../styles/home.css';
 
+const CONTENT = { EXPERIENCE, HOME, UI: HOME_UI, PROJECTS, SKILLS };
 const bare = (url) => url.replace(/^https?:\/\//, '');
 
-function Header() {
+function Header({ t }) {
+  const { UI } = t;
   return (
     <header className="hv-head">
       <a href="#top" className="hv-brand">{PROFILE.name}</a>
-      <nav className="hv-nav" aria-label="Mục chính">
-        <a href="#du-an">Dự án</a>
-        <a href="#kinh-nghiem">Kinh nghiệm</a>
-        <a href="#ky-nang">Kỹ năng</a>
-        <a href="#lien-he">Liên hệ</a>
-        <a href={HOME.cv} download className="hv-cv">Tải CV ↓</a>
+      <nav className="hv-nav" aria-label={UI.navLabel}>
+        <a href="#du-an">{UI.nav.projects}</a>
+        <a href="#kinh-nghiem">{UI.nav.experience}</a>
+        <a href="#ky-nang">{UI.nav.skills}</a>
+        <a href="#lien-he">{UI.nav.contact}</a>
+        <a href={t.HOME.cv} download className="hv-cv">{UI.cv}</a>
+        <LangSwitch />
       </nav>
     </header>
   );
 }
 
-function Hero() {
+function Hero({ t }) {
+  const { HOME } = t;
   return (
     <section id="top" className="hv-hero">
       <div className="hv-status"><span className="hv-dot" aria-hidden="true" />{HOME.status}</div>
@@ -39,10 +44,11 @@ function Hero() {
   );
 }
 
-function Index() {
+function Index({ t }) {
+  const { PROJECTS, UI } = t;
   return (
-    <section id="du-an" className="hv-index" aria-label="Dự án chọn lọc">
-      <div className="hv-index-head"><span>Dự án chọn lọc</span><span>{String(PROJECTS.length).padStart(2, '0')}</span></div>
+    <section id="du-an" className="hv-index" aria-label={UI.indexHead}>
+      <div className="hv-index-head"><span>{UI.indexHead}</span><span>{String(PROJECTS.length).padStart(2, '0')}</span></div>
       {PROJECTS.map((p) => (
         <a key={p.id} href={`#${p.id}`} className="hv-row" style={{ '--hover': p.hover }}>
           <span className="hv-row-n">{p.n}</span>
@@ -104,10 +110,10 @@ function Project({ p }) {
         <h2 id={`${p.id}-t`} className="hv-h2">{p.name}</h2>
         <p className="hv-desc">{p.desc}</p>
         <ul className="hv-points">
-          {p.points.map((t, i) => <li key={t}><span>{'abc'[i]}</span>{t}</li>)}
+          {p.points.map((x, i) => <li key={x}><span>{'abc'[i]}</span>{x}</li>)}
         </ul>
         {p.tags.length > 0 && (
-          <div className="hv-tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+          <div className="hv-tags">{p.tags.map((x) => <span key={x}>{x}</span>)}</div>
         )}
         {/* Nhan rieng tung du an: 01 la case study, 02 va 03 la thu vien man hinh. */}
         <Link to={p.to} className="hv-case" aria-label={`${p.cta}: ${p.name}`}>{p.cta} →</Link>
@@ -117,12 +123,12 @@ function Project({ p }) {
   );
 }
 
-function Experience() {
+function Experience({ t }) {
   return (
     <section id="kinh-nghiem" className="hv-exp">
-      <h2 className="hv-h2">Kinh nghiệm</h2>
+      <h2 className="hv-h2">{t.UI.experience}</h2>
       <div className="hv-exp-list">
-        {EXPERIENCE.map((e) => (
+        {t.EXPERIENCE.map((e) => (
           <div key={e.org} className="hv-exp-row">
             <span className="hv-exp-when">{e.when}</span>
             <div className="hv-exp-body">
@@ -137,36 +143,37 @@ function Experience() {
   );
 }
 
-function Skills() {
+function Skills({ t }) {
   return (
     <section id="ky-nang" className="hv-skills">
-      <h2 className="hv-h2">Kỹ năng</h2>
+      <h2 className="hv-h2">{t.UI.skills}</h2>
       <div className="hv-skill-grid">
-        {SKILLS.map(([t, v]) => (
-          <div key={t} className="hv-skill"><span>{t}</span><p>{v}</p></div>
+        {t.SKILLS.map(([k, v]) => (
+          <div key={k} className="hv-skill"><span>{k}</span><p>{v}</p></div>
         ))}
       </div>
     </section>
   );
 }
 
-function Contact() {
+function Contact({ t }) {
   return (
     <footer id="lien-he" className="hv-foot">
-      <h2 className="hv-bye">Cùng làm việc nhé.</h2>
+      <h2 className="hv-bye">{t.UI.bye}</h2>
       <div className="hv-pills">
         <a href={`mailto:${PROFILE.email}`} className="hv-pill hv-pill-solid">{PROFILE.email}</a>
-        <a href={`tel:${HOME.tel}`} className="hv-pill">{HOME.phone}</a>
+        <a href={`tel:${t.HOME.tel}`} className="hv-pill">{t.HOME.phone}</a>
         <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hv-pill" aria-label={`GitHub: ${bare(PROFILE.github)}`}>GitHub</a>
         <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hv-pill">LinkedIn</a>
       </div>
-      <div className="hv-copy"><span>© {PROFILE.year} {PROFILE.name}</span><span>Tiếng Việt</span></div>
+      <div className="hv-copy"><span>© {PROFILE.year} {PROFILE.name}</span><span>{t.UI.langName}</span></div>
     </footer>
   );
 }
 
 export default function Home() {
-  usePage(`${PROFILE.name} · ${PROFILE.role}`, '#F3F1EC');
+  const t = useT(CONTENT);
+  usePage(t.UI.title, '#F3F1EC');
 
   // Khi vào thẳng /#p2… thì cuộn tới đúng mục sau khi render.
   useEffect(() => {
@@ -176,15 +183,15 @@ export default function Home() {
 
   return (
     <div className="hv">
-      <Header />
+      <Header t={t} />
       <main>
-        <Hero />
-        <Index />
-        {PROJECTS.map((p) => <Project key={p.id} p={p} />)}
-        <Experience />
-        <Skills />
+        <Hero t={t} />
+        <Index t={t} />
+        {t.PROJECTS.map((p) => <Project key={p.id} p={p} />)}
+        <Experience t={t} />
+        <Skills t={t} />
       </main>
-      <Contact />
+      <Contact t={t} />
     </div>
   );
 }

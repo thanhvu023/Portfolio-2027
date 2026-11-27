@@ -1,7 +1,7 @@
 import { motion, useTransform } from 'framer-motion';
-import { ITEMS } from '../data.js';
+import { SCREEN_COUNT, useMobile } from '../data.js';
 
-const N = ITEMS.length;
+const N = SCREEN_COUNT;
 export const STEP = 360 / N;
 const norm = (a) => (((a % 360) + 540) % 360) - 180;
 
@@ -20,6 +20,7 @@ function RingItem({ item, i, rot }) {
 }
 
 export default function Ring({ rot }) {
+  const { ITEMS } = useMobile();
   const transform = useTransform(rot, (r) => `translateZ(calc(var(--R) * -1)) rotateX(-5deg) rotateY(${r}deg)`);
   return (
     <motion.div className="ring" style={{ transform }}>

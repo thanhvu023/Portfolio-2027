@@ -9,6 +9,14 @@ button{font:inherit}
 :focus-visible{outline:2px solid #ED297B;outline-offset:3px}
 .app{position:relative;background:#0A0A0A}
 
+/* ============ NÚT CHUYỂN NGÔN NGỮ (dùng chung mọi trang) ============ */
+.lang{--lang-fg:#1A1A1A;--lang-on:#1A1A1A;--lang-on-fg:#fff;display:inline-flex;flex:none;gap:2px;padding:2px;border:1px solid var(--lang-fg);border-radius:999px;
+  font:500 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.04em;color:var(--lang-fg)}
+.lang button{min-width:36px;height:28px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;cursor:pointer;opacity:.62;transition:background .2s,color .2s,opacity .2s}
+.lang button:hover{opacity:1}
+.lang button[aria-pressed="true"]{background:var(--lang-on);color:var(--lang-on-fg);opacity:1;cursor:default}
+.top-end{display:flex;align-items:center;gap:16px}
+
 /* ============ HERO ============ */
 .page{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:56px;
   background:radial-gradient(120% 80% at 50% 20%,#FFFFFF 0%,#FFF2F7 45%,#FBD9E8 100%)}

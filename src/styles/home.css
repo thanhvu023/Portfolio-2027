@@ -105,3 +105,7 @@
   .hv .hv-row:hover{padding-left:0}
   .hv-phone:hover{transform:none}
 }
+
+/* nút VI / EN */
+.hv .lang{--lang-fg:var(--ink);--lang-on:var(--ink);--lang-on-fg:var(--paper)}
+.hv-nav .lang button{padding:0 9px}

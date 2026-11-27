@@ -87,3 +87,7 @@
 @media (prefers-reduced-motion:reduce){
   .tc-fan-phone,.tc-screen img{transition:none}
 }
+
+/* nút VI / EN */
+.tc .lang{--lang-fg:var(--ink);--lang-on:var(--ink);--lang-on-fg:var(--paper)}
+.tc-head-end{display:flex;align-items:center;gap:16px}
