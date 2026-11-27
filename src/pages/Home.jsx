@@ -109,7 +109,8 @@ function Project({ p }) {
         {p.tags.length > 0 && (
           <div className="hv-tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
         )}
-        <Link to={p.to} className="hv-case">Xem case study →</Link>
+        {/* Nhan rieng tung du an: 01 la case study, 02 va 03 la thu vien man hinh. */}
+        <Link to={p.to} className="hv-case" aria-label={`${p.cta}: ${p.name}`}>{p.cta} →</Link>
       </div>
       <Visual p={p} />
     </section>

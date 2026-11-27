@@ -16,7 +16,7 @@ export const HOME = {
 export const PROJECTS = [
   {
     id: 'p1', n: '01', name: 'CloudHub Cloud Platform', meta: 'Web · 2024–nay', hover: '#E86A00',
-    kicker: '01 / Quản lý VPS', kickerColor: '#D1215E', to: '/cloudhub',
+    kicker: '01 / Quản lý VPS', kickerColor: '#D1215E', to: '/cloudhub', cta: 'Xem case study',
     desc: 'Agency Admin, Agency Customer Portal và nền tảng quản lý dịch vụ cloud. Các ứng dụng đang chạy thật, phục vụ quản lý VPS, cấp phát dịch vụ, thanh toán, gia hạn, khách hàng và dashboard.',
     points: [
       'Bảng dữ liệu có tìm kiếm, lọc, phân trang và Bulk Action Bar để gia hạn một hoặc nhiều dịch vụ trong một luồng.',
@@ -34,7 +34,7 @@ export const PROJECTS = [
   },
   {
     id: 'p2', n: '02', name: 'CloudHub Mobile', meta: 'iOS · Android · 2026', hover: '#D1215E',
-    kicker: '02 / App khách hàng · chuẩn bị phát hành', kickerColor: '#D1215E', to: '/mobile',
+    kicker: '02 / App khách hàng · chuẩn bị phát hành', kickerColor: '#D1215E', to: '/mobile', cta: 'Xem thiết kế',
     desc: 'Quản lý VPS, Proxy và thanh toán trên Android và iOS. 21 màn hình, chia thành 6 nhóm tính năng: đăng nhập, mua dịch vụ, quản lý dịch vụ, tài chính, hỗ trợ và tích hợp API.',
     points: [
       'Đăng nhập có 2FA, dashboard dịch vụ, thanh toán, gia hạn đơn lẻ và hàng loạt, lịch sử giao dịch, thông báo.',
@@ -49,7 +49,7 @@ export const PROJECTS = [
   },
   {
     id: 'p3', n: '03', name: 'I.T. Can Cook', meta: 'UI/UX · 2023', hover: '#E86A00',
-    kicker: '03 / UI/UX · Frontend Developer', kickerColor: '#C25500', to: '/itcc',
+    kicker: '03 / UI/UX · Frontend Developer', kickerColor: '#C25500', to: '/itcc', cta: 'Xem thiết kế',
     desc: 'Ứng dụng gợi ý món ăn theo nguyên liệu trong bếp và thể trạng của người dùng. 18 màn hình thiết kế trên Figma, kèm hệ thiết kế riêng.',
     points: [
       'Khai báo nguyên liệu và chỉ số cơ thể, app trả về thực đơn theo từng ngày.',

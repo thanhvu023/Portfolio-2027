@@ -20,7 +20,7 @@ function Intro({ start, reduce }) {
   return (
     <div className="ds-intro">
       <div className="ds-cmd">
-        <span className="ds-prompt">~/case-study $</span>
+        <span className="ds-prompt">~/screens $</span>
         <span className="ds-typed">{typed}</span>
         <span className={reduce ? 'ds-caret' : 'ds-caret blink'} aria-hidden="true" />
       </div>
