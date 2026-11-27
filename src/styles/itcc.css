@@ -1,0 +1,89 @@
+/* ============ I.T. CAN COOK — "THỰC ĐƠN THIẾT KẾ" ============ */
+.tc{--ink:#2A1E14;--paper:#F3EBDD;--mute:#5E5045;--red:#B23A22;--dot:rgba(42,30,20,.35);--px:clamp(20px,5vw,72px);
+  --serif:Newsreader,Georgia,serif;
+  background:var(--paper);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;min-height:100vh}
+.tc a{color:var(--red);text-decoration:none}
+.tc a:hover{color:var(--ink);text-decoration:none}
+.tc :focus-visible{outline-color:var(--red)}
+
+.tc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:20px var(--px);border-bottom:1px solid var(--ink);font-size:13px;font-weight:500}
+.tc .tc-head a{color:var(--ink)}
+.tc .tc-head a:hover{color:var(--red)}
+.tc-head-mid{font-family:var(--serif);font-style:italic;font-size:16px;font-weight:400}
+
+.tc-cover{display:flex;flex-direction:column;align-items:center;gap:24px;padding:clamp(56px,8vw,112px) var(--px) clamp(64px,8vw,120px);text-align:center}
+.tc-eyebrow{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.tc-title{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(64px,12vw,200px);line-height:.9;letter-spacing:-.03em}
+.tc-double{width:min(520px,80%);height:5px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.tc-lede{margin:0;max-width:560px;font-family:var(--serif);font-size:clamp(19px,1.6vw,24px);line-height:1.45;text-wrap:pretty}
+.tc-fan{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,3vw,40px);margin-top:32px}
+.tc-fan-phone{width:clamp(110px,17vw,250px);aspect-ratio:375/812;border-radius:clamp(16px,2vw,30px);background:var(--ink);padding:6px;
+  box-shadow:0 30px 60px rgba(42,30,20,.22);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.tc-fan-phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:clamp(12px,1.6vw,24px);background:#3A2C20}
+.tc-fan-0{transform:rotate(-7deg) translateY(28px)}
+.tc-fan-0:hover{transform:rotate(-2deg) translateY(0)}
+.tc-fan-1:hover{transform:translateY(-14px)}
+.tc-fan-2{transform:rotate(7deg) translateY(28px)}
+.tc-fan-2:hover{transform:rotate(2deg) translateY(0)}
+
+/* Thực đơn: điện thoại dính bên trái, danh sách món bên phải */
+.tc-menu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);padding:clamp(56px,8vw,112px) var(--px);border-top:1px solid var(--ink)}
+.tc-plate{position:sticky;top:32px;align-self:start;display:flex;flex-direction:column;align-items:center;gap:20px}
+.tc-phone{width:min(100%,340px,calc((100vh - 170px) * 375 / 812));aspect-ratio:375/812;border-radius:40px;background:var(--ink);padding:10px;box-shadow:0 40px 80px rgba(42,30,20,.25)}
+.tc-screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#fff}
+.tc-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);
+  transition:opacity .5s ease,transform .8s cubic-bezier(.2,.9,.2,1)}
+.tc-screen img.on{opacity:1;transform:scale(1)}
+.tc-now{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.tc-now-no,.tc-tag{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.tc-now-name{font-family:var(--serif);font-style:italic;font-size:24px}
+.tc-now-ch{font-size:13px;color:var(--mute)}
+
+.tc-list{display:flex;flex-direction:column}
+.tc-list-head{display:flex;flex-direction:column;gap:8px;padding-bottom:32px}
+.tc-ingr .tc-list-head{padding-bottom:0}
+.tc-h2{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.02em}
+.tc-note{margin:0;font-family:var(--serif);font-style:italic;font-size:19px;color:var(--mute)}
+.tc-course{display:flex;flex-direction:column;gap:12px;padding:32px 0;border-top:1px solid var(--ink)}
+.tc-course-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tc-course-head h3{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(28px,2.8vw,40px);line-height:1.1}
+.tc-course-d{margin:0;max-width:560px;font-size:15px;line-height:1.6;color:var(--mute);text-wrap:pretty}
+.tc-items{display:flex;flex-direction:column;margin-top:4px}
+.tc-item{display:flex;align-items:baseline;gap:12px;min-height:44px;border:0;background:transparent;padding:8px 0;cursor:pointer;color:var(--ink);
+  font-family:var(--serif);font-size:21px;text-align:left;transition:color .25s;--leader:var(--dot)}
+.tc-item.on{color:var(--red);--leader:var(--red)}
+.tc-item-no{font:600 12px 'Be Vietnam Pro',sans-serif;width:22px;flex:none}
+.tc-leader{flex:1;min-width:24px;border-bottom:2px dotted var(--leader,var(--dot));transform:translateY(-6px);transition:border-color .25s}
+.tc-item-file{font-style:italic;font-size:16px}
+
+/* Nguyên liệu: hệ thiết kế */
+.tc-ingr{display:flex;flex-direction:column;gap:40px;padding:clamp(56px,8vw,112px) var(--px);border-top:1px solid var(--ink)}
+.tc-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.tc-box{border:1px solid var(--ink);padding:28px;display:flex;flex-direction:column;gap:16px}
+.tc-box-t{font-family:var(--serif);font-style:italic;font-size:26px}
+.tc-grow{flex:1;min-width:0}
+.tc-swatch{display:flex;align-items:center;gap:14px;min-height:36px;border-bottom:1px dotted var(--dot);padding-bottom:10px;font-size:15px}
+.tc-chip{width:28px;height:28px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(42,30,20,.25);flex:none}
+.tc-hex{font:500 13px Inter,sans-serif;color:var(--mute)}
+.tc-aa{font:700 96px/1 Inter,sans-serif;letter-spacing:-.03em}
+.tc-box-note{font-size:14px;color:var(--mute)}
+.tc-type{display:flex;align-items:baseline;gap:12px;border-bottom:1px dotted var(--dot);padding-bottom:8px;font-family:Inter,sans-serif}
+.tc-type-size{font:500 12px Inter,sans-serif;width:56px;color:var(--mute);flex:none}
+.tc-comp{display:flex;align-items:baseline;gap:12px;min-height:32px;font-size:15px}
+.tc-comp .tc-leader{transform:translateY(-5px)}
+.tc-comp-v{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--mute)}
+
+.tc-foot{display:flex;flex-direction:column;align-items:center;gap:24px;padding:clamp(72px,10vw,140px) var(--px) 40px;border-top:1px solid var(--ink);text-align:center}
+.tc-thanks{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(48px,8vw,128px);line-height:1;letter-spacing:-.02em}
+.tc-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;font-size:15px}
+.tc-links a{padding:10px 0}
+.tc-copy{font-size:12px;color:var(--mute);margin-top:32px}
+
+@media (max-width:860px){
+  .tc-menu{grid-template-columns:minmax(0,1fr)}
+  .tc-plate{position:relative;top:auto}
+  .tc-phone{width:min(100%,240px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .tc-fan-phone,.tc-screen img{transition:none}
+}

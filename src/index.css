@@ -1,0 +1,133 @@
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+/* Cuộn mượt cho mọi link #anchor; tôn trọng prefers-reduced-motion. */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:#0A0A0A;color:#1A1A1A;font-family:Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#D1215E;text-decoration:none}
+a:hover{color:#ED297B;text-decoration:underline}
+button{font:inherit}
+:focus-visible{outline:2px solid #ED297B;outline-offset:3px}
+.app{position:relative;background:#0A0A0A}
+
+/* ============ HERO ============ */
+.page{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:56px;
+  background:radial-gradient(120% 80% at 50% 20%,#FFFFFF 0%,#FFF2F7 45%,#FBD9E8 100%)}
+
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,5vw,64px)}
+.logo{height:52px;width:auto}
+.who{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.who strong{font-size:15px;font-weight:700;color:#1A1A1A}
+.who span{font:500 12px 'Roboto Mono',monospace;color:#D1215E}
+a.who{padding:4px 0}
+a.who:hover{text-decoration:none}
+a.who:hover strong{color:#D1215E}
+
+.intro{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px;text-align:center}
+.intro h1{margin:0;font-family:Unbounded,Roboto,sans-serif;font-size:clamp(34px,5.6vw,84px);line-height:1;font-weight:800;letter-spacing:-.03em;color:#1A1A1A;display:flex;flex-wrap:wrap;justify-content:center;overflow:hidden;padding-bottom:.08em}
+.intro p{margin:0;font-size:clamp(15px,1.2vw,18px);line-height:1.5;color:#333;max-width:560px;text-wrap:pretty}
+.split-word{display:inline-flex;white-space:nowrap}
+.split-char{display:inline-block;white-space:pre}
+.split-char.accent{color:#ED297B}
+
+.stage{position:relative;z-index:3;flex:1;min-height:52vh;perspective-origin:50% 40%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.stage:focus-visible{outline:2px solid #ED297B;outline-offset:-6px;border-radius:24px}
+.stage.dragging{cursor:grabbing}
+.floor{position:absolute;left:50%;bottom:6%;height:90px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(122,16,70,.22),rgba(122,16,70,0));pointer-events:none}
+.ring{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.ring-item{position:absolute;left:calc(var(--pw) / -2);top:calc(var(--pw) * -1.0833);width:var(--pw);aspect-ratio:9/19.5;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:13%/6%;background:#111;padding:2.4%;box-shadow:0 30px 60px rgba(122,16,70,.25)}
+.ring-item img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:11%/5%;pointer-events:none}
+
+.caption{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:18px;padding:clamp(20px,4vh,44px) 20px 0;text-align:center}
+.caption-head{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:120px}
+.caption-meta{font:600 13px 'Roboto Mono',monospace;color:#ED297B;letter-spacing:.06em;min-height:18px}
+.caption-body,.caption-body-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
+.caption-body h2{margin:0;font-family:Unbounded,Roboto,sans-serif;font-size:clamp(22px,2.6vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.02em;color:#1A1A1A;display:flex;flex-wrap:wrap;justify-content:center;overflow:hidden;padding-bottom:.08em}
+.caption-body p{margin:0;max-width:560px;font-size:15px;line-height:1.55;color:#333;text-wrap:pretty}
+
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chip{position:relative;height:44px;padding:0 16px;border-radius:999px;border:1px solid #EBCAD8;background:rgba(255,255,255,.7);color:#333;font:600 13px Roboto,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;isolation:isolate;transition:color .3s,border-color .3s}
+.chip.on{color:#fff;border-color:#ED297B}
+.chip-bg{position:absolute;inset:-1px;border-radius:999px;background:#ED297B;z-index:-1}
+.chip-n{font:600 11px 'Roboto Mono',monospace;opacity:.8}
+
+.pager{display:flex;align-items:center;gap:16px;font:500 12px 'Roboto Mono',monospace;color:#666}
+.pager button{width:44px;height:44px;border-radius:22px;border:1px solid #E5C5D4;background:#fff;color:#1A1A1A;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+.cue{margin-top:8px;height:44px;padding:0 6px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;gap:8px;
+  font:500 12px 'Roboto Mono',monospace;color:#D1215E;letter-spacing:.08em;text-transform:uppercase}
+.cue:hover{color:#ED297B}
+.cue-arrow{display:flex}
+
+/* ============ DARK SHEET ============ */
+/* overflow:clip (không phải hidden) để cột sticky bên trong vẫn dính. */
+.dark{position:relative;z-index:6;margin-top:-40px;border-radius:40px 40px 0 0;background:#0A0A0A;color:#FAFAFA;font-family:Geist,system-ui,sans-serif;
+  overflow:clip;box-shadow:0 -24px 60px rgba(10,10,10,.25)}
+.dark a:hover{text-decoration:underline}
+.ds-dots{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px}
+.ds-spot{position:absolute;left:0;top:0;z-index:1;width:900px;height:900px;margin:-450px 0 0 -450px;pointer-events:none;will-change:transform;
+  background:radial-gradient(closest-side,rgba(237,41,123,.22),rgba(237,41,123,0))}
+
+.ds-intro{position:relative;z-index:2;display:flex;flex-direction:column;gap:20px;max-width:900px;padding:clamp(64px,8vw,112px) clamp(20px,5vw,72px) clamp(40px,5vw,64px)}
+.ds-cmd{display:flex;align-items:center;gap:8px;min-height:20px;font:500 14px 'Geist Mono',monospace;color:#A3A3A3}
+.ds-prompt{color:#ED297B}
+.ds-typed{color:#FAFAFA;white-space:pre}
+.ds-caret{width:8px;height:18px;background:#ED297B;flex:none}
+.ds-caret.blink{animation:caret 1.0526s steps(1,end) infinite}
+@keyframes caret{0%{opacity:1}50%{opacity:0}}
+.ds-title{margin:0;font-size:clamp(40px,5.6vw,84px);line-height:.96;font-weight:800;letter-spacing:-.045em}
+.ds-lede{margin:0;max-width:560px;font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:#A3A3A3;text-wrap:pretty}
+
+.ds-marquee{position:relative;z-index:2;height:56px;display:flex;align-items:center;overflow:hidden;background:#0D0D0D;border-top:1px solid #1F1F1F;border-bottom:1px solid #1F1F1F}
+/* padding-right = gap để nửa chiều rộng đúng bằng một chu kỳ, vòng lặp liền mạch. */
+.ds-marquee-track{display:flex;gap:32px;padding-right:32px;white-space:nowrap;will-change:transform;
+  font:500 14px 'Geist Mono',monospace;color:#737373;text-transform:uppercase;letter-spacing:.06em}
+.ds-mq-item{display:flex;align-items:center;gap:32px}
+.ds-mq-sep{color:#ED297B}
+
+.ds-sec{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center;
+  padding:clamp(72px,10vw,140px) clamp(20px,5vw,72px);border-bottom:1px solid #1A1A1A}
+.ds-left{display:flex;flex-direction:column;gap:20px;position:sticky;top:48px;align-self:start}
+.ds-label{font:500 14px 'Geist Mono',monospace;color:#ED297B}
+.ds-sec-title{margin:0;min-height:1em;font-size:clamp(34px,4.4vw,64px);line-height:1;font-weight:700;letter-spacing:-.035em}
+.ds-desc{margin:0;max-width:440px;font-size:clamp(16px,1.25vw,18px);line-height:1.65;color:#A3A3A3;text-wrap:pretty}
+.ds-files{list-style:none;margin:8px 0 0;padding:0;max-width:440px;display:flex;flex-direction:column;border-top:1px solid #1F1F1F}
+.ds-files li{height:44px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1F1F1F;font:400 13px 'Geist Mono',monospace;color:#737373}
+.ds-file{color:#525252}
+.ds-file-name{flex:1;color:#FAFAFA;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os-icon{display:inline-flex;flex:none}
+
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:14px 14px 16px;border-radius:20px;border:1px solid #262626;overflow:hidden;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(237,41,123,.16),rgba(17,17,17,0) 60%),#111111;transition:border-color .3s}
+.card:hover{border-color:#ED297B}
+.card-top{display:flex;align-items:center;justify-content:space-between;font:500 12px 'Geist Mono',monospace;color:#737373}
+.card-top .os-icon{color:#A3A3A3}
+.card-shot{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/19.5;background:#1A1A1A}
+.card-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;user-select:none}
+.scan{position:absolute;left:0;right:0;height:2px;background:#ED297B;box-shadow:0 0 16px 4px rgba(237,41,123,.6);pointer-events:none}
+.card-name{font-size:14px;font-weight:600;color:#FAFAFA}
+
+.ds-foot{position:relative;z-index:2;display:flex;flex-direction:column;gap:40px;
+  padding:clamp(72px,10vw,140px) clamp(20px,5vw,72px) max(48px,env(safe-area-inset-bottom))}
+.term{max-width:720px;border:1px solid #262626;border-radius:16px;background:#111111;overflow:hidden;font:400 15px/1.9 'Geist Mono',monospace;color:#A3A3A3}
+.term-bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #262626}
+.dot{width:10px;height:10px;border-radius:5px;background:#3A3A3A}
+.dot.on{background:#ED297B}
+.term-name{margin-left:8px;font-size:12px;color:#737373}
+.term-body{display:flex;flex-direction:column;align-items:flex-start;padding:20px 24px;overflow-wrap:anywhere}
+.term-body .out{color:#FAFAFA}
+.term-body .link{color:#F04896}
+.term-body a.out:hover{color:#FAFAFA}
+.term-body a.link:hover{color:#ED297B}
+.ds-copy{font:400 12px 'Geist Mono',monospace;color:#525252}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:760px){
+  .stage{min-height:440px}
+  .who strong{font-size:14px}
+  .logo{height:40px}
+  .ds-sec{grid-template-columns:minmax(0,1fr)}
+  .ds-left{position:relative;top:auto}
+  .ds-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
